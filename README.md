@@ -2,21 +2,28 @@
 
 Social Anxiety Level Analyzer - A comprehensive machine learning project implementing linear algebra concepts from scratch to predict anxiety levels based on demographic, lifestyle, and physiological features.
 
-**Group Project** as part of Linear Algebra Coursework at KMITL (2025)
+**Group Project** as part of Elementary Differential Equation and Linear Algebra (01076032) Coursework at KMITL (2025)
 
----
+## 👥 Team Members
+
+| Name | Student ID |
+| ---- | ---------- |
+| Phakapon Auyphorn | 67010671 |
+| Phudith Janjaeng | 67010715 |
+| Weeraphat Sawangjit | 67010854 |
+| Siwakorn Titragol | 67010888 |
 
 ## 📊 Project Overview
 
 This project demonstrates the practical application of linear algebra in machine learning by building anxiety prediction models using:
 - **Matrix Operations**: Matrix multiplication, transpose, inverse
-- **Linear Regression**: Normal Equation (X^T X)^(-1) X^T y
+- **Linear Regression**: Normal Equation $(X^T X)^{-1} X^T y$
 - **Model Evaluation**: Custom metrics implementation (MSE, RMSE, MAE, R²)
 
 ### 🎯 Objectives
 
 1. **Predict anxiety levels (1-10)** based on 17 features
-2. **Implement linear algebra from scratch** using NumPy
+2. **Implement main functions** using NumPy
 
 ---
 
@@ -42,7 +49,7 @@ git clone https://github.com/KindleDrift/Linear-Algebra-Anxiety-Analyzer.git
 cd Linear-Algebra-Anxiety-Analyzer
 ```
 
-2. **Create Virtual Environment (Recommended)
+2. **Create Virtual Environment (Recommended)**
 ```bash
 python -m venv venv
 # Linux/MacOS
@@ -61,7 +68,7 @@ pip install -r requirements.txt
 4. **Download datasets** (if not included):
 ```bash
 # Linux/MacOS
-bash get-data.sh
+./get-data.sh # or bash get-data.sh
 # Windows
 .\get-data.ps1
 ```
@@ -73,29 +80,40 @@ bash get-data.sh
 ### Step 1: Data Preprocessing
 
 Open and run `notebooks/0_data_parser.ipynb`:
-- Loads and combines datasets (22,000+ samples)
+- Loads and combines datasets (22,000 samples)
 - Handles missing values and duplicates
 - Encodes categorical variables
 - Creates feature matrix (X) and target vector (y)
-- Performs correlation analysis
+- Performs correlation analysis (Pearson)
 - **Outputs**: `features_matrix.csv`, `target_vector.csv`
 
 ### Step 2: Model Training (Solve for Theta)
 
 Open and run `notebooks/1_linear_regression_model.ipynb`:
-- Implements Normal Equation: **θ = (X^T X)^(-1) X^T y**
+- Implements Normal Equation: $θ = (X^T X)^{-1} X^T y$
 - Splits data (70% train, 15% validation, 15% test)
-- Trains linear regression from scratch
 - Evaluates with custom metrics (MSE, RMSE, MAE, R²)
 - Visualizes predictions and residuals
-- **Outputs**: `anxiety_regression.pkl`
+- **Outputs**: `anxiety_regression.pkl`, `anxiety_regression_metrics.json`
+
+### Step 3: Running FastAPI development server
+Move into the `app/` directory and run `fastapi`
+```bash
+cd app
+fastapi dev main.py
+```
+
+### Step 4: Testing the web application
+In your preferred browser, open localhost on port 8000 (`127.0.0.1:8000`)
+
+The API documentation can be found on `/docs`
 
 ## 🔬 Models & Methodology
 
-### Baseline Model: Linear Regression
+### Model: Linear Regression
 
 **Mathematical Foundation:**
-- Minimize: $J(\theta) = \frac{1}{2} (X\theta - y)^2$
+- Minimize: $J(\theta) = \frac{1}{n}\sum(y - X\theta)^2$
 - Solution: $\theta = (X^T X)^{-1} X^T y$
 
 **Features:**
@@ -107,17 +125,10 @@ Open and run `notebooks/1_linear_regression_model.ipynb`:
 - **NumPy**: Matrix operations and linear algebra
 - **Pandas**: Data manipulation and analysis
 - **Matplotlib/Seaborn**: Visualization
-- **FastAPI**: REST API framework
+- **FastAPI**: API and Web framework
 - **Pydantic**: Data validation
-- **Uvicorn**: ASGI server
 - **Pickle**: Model serialization
-
----
 
 ## 📝 License
 
-The project is licensed under MIT
-
-## 👥 Team
-
-**KMITL Linear Algebra Course (2025)**
+This project is licensed under MIT License
