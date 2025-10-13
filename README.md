@@ -1,2 +1,123 @@
-# Linear-Algebra-Anxiety-Analyzer
-Social Anxiety Level Analyzer Group Project as a part of Linear Algebra Coursework at KMITL (2568)
+# Linear Algebra Anxiety Analyzer
+
+Social Anxiety Level Analyzer - A comprehensive machine learning project implementing linear algebra concepts from scratch to predict anxiety levels based on demographic, lifestyle, and physiological features.
+
+**Group Project** as part of Linear Algebra Coursework at KMITL (2025)
+
+---
+
+## 📊 Project Overview
+
+This project demonstrates the practical application of linear algebra in machine learning by building anxiety prediction models using:
+- **Matrix Operations**: Matrix multiplication, transpose, inverse
+- **Linear Regression**: Normal Equation (X^T X)^(-1) X^T y
+- **Model Evaluation**: Custom metrics implementation (MSE, RMSE, MAE, R²)
+
+### 🎯 Objectives
+
+1. **Predict anxiety levels (1-10)** based on 17 features
+2. **Implement linear algebra from scratch** using NumPy
+
+---
+
+## 🗂️ Project Structure
+
+TODO
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Python 3.10+
+- Jupyter Notebook/Lab
+- pip or conda
+
+### Installation
+
+1. **Clone the repository:**
+```bash
+git clone https://github.com/KindleDrift/Linear-Algebra-Anxiety-Analyzer.git
+cd Linear-Algebra-Anxiety-Analyzer
+```
+
+2. **Create Virtual Environment (Recommended)
+```bash
+python -m venv venv
+# Linux/MacOS
+source venv/bin/activate
+# Windows
+.\venv\Scripts\activate.ps1
+```
+
+3. **Install dependencies:**
+```bash
+pip install numpy pandas matplotlib seaborn jupyter
+# or
+pip install -r requirements.txt
+```
+
+4. **Download datasets** (if not included):
+```bash
+# Linux/MacOS
+bash get-data.sh
+# Windows
+.\get-data.ps1
+```
+
+---
+
+## 📚 Usage Guide
+
+### Step 1: Data Preprocessing
+
+Open and run `notebooks/0_data_parser.ipynb`:
+- Loads and combines datasets (22,000+ samples)
+- Handles missing values and duplicates
+- Encodes categorical variables
+- Creates feature matrix (X) and target vector (y)
+- Performs correlation analysis
+- **Outputs**: `features_matrix.csv`, `target_vector.csv`
+
+### Step 2: Model Training (Solve for Theta)
+
+Open and run `notebooks/1_linear_regression_model.ipynb`:
+- Implements Normal Equation: **θ = (X^T X)^(-1) X^T y**
+- Splits data (70% train, 15% validation, 15% test)
+- Trains linear regression from scratch
+- Evaluates with custom metrics (MSE, RMSE, MAE, R²)
+- Visualizes predictions and residuals
+- **Outputs**: `anxiety_regression.pkl`
+
+## 🔬 Models & Methodology
+
+### Baseline Model: Linear Regression
+
+**Mathematical Foundation:**
+- Minimize: $J(\theta) = \frac{1}{2} (X\theta - y)^2$
+- Solution: $\theta = (X^T X)^{-1} X^T y$
+
+**Features:**
+- 17 input features (demographic + lifestyle + health)
+- Closed-form solution (no iterative training)
+
+## 🛠️ Technologies Used
+
+- **NumPy**: Matrix operations and linear algebra
+- **Pandas**: Data manipulation and analysis
+- **Matplotlib/Seaborn**: Visualization
+- **FastAPI**: REST API framework
+- **Pydantic**: Data validation
+- **Uvicorn**: ASGI server
+- **Pickle**: Model serialization
+
+---
+
+## 📝 License
+
+The project is licensed under MIT
+
+## 👥 Team
+
+**KMITL Linear Algebra Course (2025)**
