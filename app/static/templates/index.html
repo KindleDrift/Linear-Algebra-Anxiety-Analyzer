@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anxiety Level Prediction</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        {% if result %}
+        .result-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-section h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .anxiety-level {
+            font-size: 4em;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .interpretation {
+            font-size: 1.2em;
+            text-align: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .confidence {
+            font-size: 0.95em;
+            text-align: center;
+            margin-top: 15px;
+            opacity: 0.9;
+        }
+
+        .model-info {
+            font-size: 0.85em;
+            text-align: center;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        .new-prediction-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: white;
+            color: #f5576c;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .new-prediction-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        {% endif %}
+
+        {% if error %}
+        .error-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .error-section h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .error-message {
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        {% endif %}
+
+        .form-section {
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            color: #667eea;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .helper-text {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            width: auto;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .anxiety-level {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Anxiety Level Predictor</h1>
+            <p>Advanced Linear Algebra-Based Prediction System</p>
+        </div>
+
+        <div class="content">
+            {% if result %}
+            <!-- Results Section -->
+            <div class="result-section">
+                <h2>📊 Your Prediction Results</h2>
+                <div class="anxiety-level">{{ "%.2f"|format(result.anxiety_level) }}/10</div>
+                <div class="interpretation">
+                    {{ result.interpretation }}
+                </div>
+                <div class="confidence">
+                    95% Confidence Interval: 
+                    {{ "%.2f"|format(result.confidence_interval.lower) }} - 
+                    {{ "%.2f"|format(result.confidence_interval.upper) }}
+                </div>
+                <button class="new-prediction-btn" onclick="window.location.href='/'">
+                    Make Another Prediction
+                </button>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <!-- Error Section -->
+            <div class="error-section">
+                <h3>⚠️ Error</h3>
+                <div class="error-message">{{ error }}</div>
+                <button class="new-prediction-btn" onclick="window.location.href='/'">
+                    Try Again
+                </button>
+            </div>
+            {% endif %}
+
+            <!-- Form Section -->
+            {% if not result %}
+            <form method="POST" action="/result" class="form-section">
+                
+                <!-- Demographic Information -->
+                <h3 class="section-title">👤 Demographics</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age (years)</label>
+                        <input type="number" id="age" name="age" min="0" max="120" step="1" required>
+                        <div class="helper-text">Enter your age</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select...</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Lifestyle Factors -->
+                <h3 class="section-title">🏃 Lifestyle</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sleep_hours">Sleep Hours (per day)</label>
+                        <input type="number" id="sleep_hours" name="sleep_hours" min="0" max="24" step="0.5" required>
+                        <div class="helper-text">Average hours of sleep</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="physical_activity">Physical Activity (hrs/week)</label>
+                        <input type="number" id="physical_activity" name="physical_activity" min="0" step="0.5" required>
+                        <div class="helper-text">Hours of exercise per week</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="caffeine_intake">Caffeine Intake (mg/day)</label>
+                        <input type="number" id="caffeine_intake" name="caffeine_intake" min="0" step="5" required>
+                        <div class="helper-text">e.g., 1 coffee ≈ 95mg</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="alcohol_consumption">Alcohol (drinks/week)</label>
+                        <input type="number" id="alcohol_consumption" name="alcohol_consumption" min="0" step="0.5" required>
+                        <div class="helper-text">Standard drinks per week</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="diet_quality">Diet Quality (1-10)</label>
+                        <input type="number" id="diet_quality" name="diet_quality" min="1" max="10" step="1" required>
+                        <div class="helper-text">1 = Poor, 10 = Excellent</div>
+                    </div>
+                </div>
+
+                <!-- Health Indicators -->
+                <h3 class="section-title">❤️ Health Indicators</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="stress_level">Stress Level (1-10)</label>
+                        <input type="number" id="stress_level" name="stress_level" min="1" max="10" step="1" required>
+                        <div class="helper-text">1 = Minimal, 10 = Extreme</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="heart_rate">Heart Rate (bpm)</label>
+                        <input type="number" id="heart_rate" name="heart_rate" min="40" max="200" step="1" required>
+                        <div class="helper-text">Resting heart rate</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="breathing_rate">Breathing Rate (breaths/min)</label>
+                        <input type="number" id="breathing_rate" name="breathing_rate" min="8" max="40" step="1" required>
+                        <div class="helper-text">Normal: 12-20</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sweating_level">Sweating Level (1-5)</label>
+                        <input type="number" id="sweating_level" name="sweating_level" min="1" max="5" step="1" required>
+                        <div class="helper-text">1 = Minimal, 5 = Excessive</div>
+                    </div>
+                </div>
+
+                <!-- Medical History -->
+                <h3 class="section-title">🏥 Medical History</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Smoking Status</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="smoking" value="Yes" required> Yes
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="smoking" value="No" required> No
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Family History of Anxiety</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="family_history_anxiety" value="Yes" required> Yes
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="family_history_anxiety" value="No" required> No
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Experiencing Dizziness</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="dizziness" value="Yes" required> Yes
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="dizziness" value="No" required> No
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Currently on Medication</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="medication" value="Yes" required> Yes
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="medication" value="No" required> No
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Recent Major Life Event</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="recent_major_life_event" value="Yes" required> Yes
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="recent_major_life_event" value="No" required> No
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="therapy_sessions">Therapy Sessions (per month)</label>
+                        <input type="number" id="therapy_sessions" name="therapy_sessions" min="0" step="1" required>
+                        <div class="helper-text">Number of sessions</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">🔮 Predict Anxiety Level</button>
+            </form>
+            {% endif %}
+        </div>
+
+        <div class="footer">
+            <p>Linear Algebra Project | CE-KMITL 2025</p>
+            <p style="margin-top: 5px; font-size: 0.85em;">
+                <a href="/docs" style="color: #667eea; text-decoration: none;">API Documentation</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
