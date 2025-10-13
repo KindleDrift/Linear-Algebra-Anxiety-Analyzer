@@ -60,7 +60,7 @@ source venv/bin/activate
 
 3. **Install dependencies:**
 ```bash
-pip install numpy pandas matplotlib seaborn jupyter
+pip install numpy pandas matplotlib seaborn jupyter "fastapi[standard]"
 # or
 pip install -r requirements.txt
 ```
