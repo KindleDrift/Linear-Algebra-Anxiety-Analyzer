@@ -25,13 +25,36 @@ This project demonstrates the practical application of linear algebra in machine
 1. **Predict anxiety levels (1-10)** based on 17 features
 2. **Implement main functions** using NumPy
 
----
-
 ## 🗂️ Project Structure
 
-TODO
-
----
+```
+Linear-Algebra-Anxiety-Analyzer/
+│
+├── notebooks/
+│   ├── 0_data_parser.ipynb
+│   └── 1_linear_regression_model.ipynb
+|
+├── data/
+│   ├── enhanced_anxiety_dataset.csv
+│   ├── family_anxiety_14_dataset.csv    
+│   ├── features_matrix.csv              
+│   ├── target_vector.csv                
+│   └── processed_anxiety_dataset.csv  
+│
+├── artifacts/
+│   ├── anxiety_regression.pkl 
+│   └── anxiety_regression_metrics.json
+│
+├── app/
+│   ├── main.py
+│   └── static/templates/
+│       └── index.html
+|
+├── get-data.ps1
+├── get-data.sh
+├── README.md
+└── requirements.txt
+```
 
 ## 🚀 Quick Start
 
